@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* BIG CENTERED BACKGROUND HEART */
+.bg-heart {
+  position: absolute;
+  width: 1000px;
+  max-width: 90vw;
+  opacity: 0.35;
+  z-index: 0;
+  top: 50%;
+  left: 49%;
+  transform: translate(-50%, -50%) translateX(80px);
+  filter: drop-shadow(0 0 45px red);
+  pointer-events: none;
+}
+
+/* MAIN CARD */
+.card {
+  position: relative;
+  z-index: 2;
+  background: rgba(0,0,0,0.75);
+  padding: 35px;
+  border-radius: 22px;
+  text-align: center;
+  width: 330px;
+  box-shadow: 0 0 55px rgba(255,0,0,0.55);
+  backdrop-filter: blur(7px);
+}
+
+h2 {
+  color: #ff3b3b;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+/* BUTTONS */
+button {
+  padding: 12px 30px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff1a1a;
+  color: white;
+  box-shadow: 0 0 18px rgba(255,0,0,0.85);
+}
+
+#no {
+  position: absolute;
+  background: #333;
+  color: white;
+  z-index: 3;
+}
+
+/* SIGNS */
+.sign {
+  font-size: 14px;
+  margin-top: 8px;
+  opacity: 0.85;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND HEART -->
+<img src="heart.png" class="bg-heart">
+
+<!-- MAIN CARD -->
+<div class="card">
+  <h2>Love ❤️<br>Will you be my Valentine?</h2>
+
+  <button id="yes" onclick="yesClicked()">YES</button>
+  <div class="sign">✔ Accept</div>
+</div>
+
+<!-- NO BUTTON (RUNS AWAY) -->
+<button id="no" onmouseenter="moveNo()">NO</button>
+<div class="sign" style="position:absolute; bottom:12%; left:50%; transform:translateX(-50%);">
+  ✖ Reject (if you can)
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+/* MOVE NO BUTTON */
+function moveNo() {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+/* INITIAL POSITION */
+moveNo();
+
+/* YES CLICK */
+function yesClicked() {
+  document.body.innerHTML = `
+    <img src="heart.png" class="bg-heart">
+    <div style="
+      position:relative;
+      z-index:2;
+      background:rgba(0,0,0,0.8);
+      padding:45px;
+      border-radius:30px;
+      text-align:center;
+      box-shadow:0 0 60px rgba(255,0,0,0.6);
+      color:white;
+      backdrop-filter:blur(8px);
+    ">
+      <h1 style="color:#ff1a1a;">YOU SAID YES ❤️</h1>
+      <p style="font-size:18px;">
+        This heart was always yours.<br>
+        No escape now 😌<br>
+        Forgive Me
+      </p>
+      <p style="margin-top:15px;">Forever & Always 🔥</p>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
